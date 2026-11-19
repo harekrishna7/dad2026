@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://udify.app; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; frame-src 'self' https://www.openstreetmap.org https://udify.app; connect-src 'self' https://firestore.googleapis.com https://dadsync2026-7e20f-default-rtdb.asia-southeast1.firebasedatabase.app wss://dadsync2026-7e20f-default-rtdb.asia-southeast1.firebasedatabase.app https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' mailto: https://formspree.io" />
   <title>About DADsync | AI, Cloud &amp; Data Infrastructure Company</title>
   <meta name="description" content="DADsync builds the first hyperscale-ready AI and data infrastructure in Northeast India, strategically located in Dharmanagar, Tripura." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.dadsync.in/about.html" />
   <meta name="theme-color" content="#0b5ed7" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self' https://www.openstreetmap.org; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; object-src 'none'; base-uri 'self'; form-action 'self' mailto:" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="DADsync" />
   <meta property="og:title" content="About DADsync | AI, Cloud &amp; Data Infrastructure Company" />
@@ -76,6 +76,44 @@ body{padding-top:52px;}
   #progress-bar{top:44px !important;}
   .nav-links{top:44px !important;height:calc(100vh - 44px) !important;}
 }
+</style>
+<style>
+/* ===== DADSync v37: official explainer video (shared component) ===== */
+.ds-video{max-width:980px;margin:0 auto;padding:14px;border-radius:24px;background:linear-gradient(160deg,rgba(11,94,215,.10),rgba(56,189,248,.05));border:1px solid var(--border);box-shadow:var(--shadow-lg);}
+.dark .ds-video{background:linear-gradient(160deg,rgba(77,141,255,.18),rgba(56,189,248,.06));border-color:rgba(148,187,255,.22);}
+.ds-video__frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:radial-gradient(120% 120% at 20% 0%,#12305c 0%,#0a1a33 45%,#050d1d 100%);box-shadow:var(--shadow-md);}
+.ds-video__frame iframe{position:absolute;inset:0;z-index:2;width:100%;height:100%;border:0;display:block;}
+.ds-video__thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.ds-video__scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 120% at 50% 50%,rgba(5,13,29,.08) 0%,rgba(5,13,29,.58) 100%);}
+.ds-video__play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#2563eb,#38bdf8);box-shadow:0 18px 44px rgba(37,99,235,.55),0 0 0 10px rgba(56,189,248,.14);transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s;}
+.ds-video__play svg{width:34px;height:34px;margin-left:4px;}
+.ds-video__play:hover,.ds-video__play:focus-visible{transform:translate(-50%,-50%) scale(1.08);box-shadow:0 22px 54px rgba(37,99,235,.7),0 0 0 14px rgba(56,189,248,.2);}
+.ds-video__play:focus-visible{outline:3px solid #2563eb;outline-offset:4px;}
+.ds-video__badge{position:absolute;left:16px;bottom:16px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#eaf1fb;background:rgba(5,13,29,.72);border:1px solid rgba(148,187,255,.3);padding:7px 14px;border-radius:999px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.ds-video__fallback{text-align:center;margin-top:18px;color:var(--muted-foreground);}
+.ds-video__fallback a{color:var(--primary);text-decoration:underline;}
+/* v38: graceful degradation when the page CSP does not permit a YouTube frame */
+.ds-video__frame[data-ds-state="playing"] .ds-video__thumb,
+.ds-video__frame[data-ds-state="playing"] .ds-video__scrim,
+.ds-video__frame[data-ds-state="playing"] .ds-video__play,
+.ds-video__frame[data-ds-state="playing"] .ds-video__badge,
+.ds-video__frame[data-ds-state="notice"] .ds-video__play,
+.ds-video__frame[data-ds-state="notice"] .ds-video__badge{display:none;}
+.ds-video__notice{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;text-align:center;background:linear-gradient(160deg,rgba(5,13,29,.80),rgba(5,13,29,.94));}
+.ds-video__notice-label{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fb6ff;}
+.ds-video__notice-title{font-size:clamp(.95rem,2.2vw,1.3rem);font-weight:700;line-height:1.3;color:#eaf1fb;max-width:32ch;}
+.ds-video__notice-text{font-size:.84rem;line-height:1.6;color:#a9bcd8;max-width:46ch;}
+.ds-video__notice-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:.86rem;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(135deg,#2563eb,#38bdf8);box-shadow:0 14px 34px rgba(37,99,235,.45);transition:transform .25s ease,box-shadow .25s ease;}
+.ds-video__notice-btn svg{width:15px;height:15px;}
+.ds-video__notice-btn:hover,.ds-video__notice-btn:focus-visible{transform:translateY(-1px);box-shadow:0 18px 40px rgba(37,99,235,.6);}
+.ds-video__notice-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+@media(max-width:640px){.ds-video__notice{gap:9px;padding:14px;}.ds-video__notice-text{display:none;}.ds-video__notice-title{font-size:.95rem;}.ds-video__notice-btn{padding:9px 16px;font-size:.8rem;}}
+@media(prefers-reduced-motion:reduce){.ds-video__notice-btn{transition:none;}}
+.ds-vision-copy{max-width:820px;margin:44px auto 0;display:grid;gap:18px;}
+.ds-vision-copy p{color:var(--muted-foreground);font-size:1.02rem;line-height:1.75;}
+.ds-vision-copy strong{color:var(--foreground);}
+@media(max-width:640px){.ds-video{padding:10px;border-radius:18px;}.ds-video__frame{border-radius:12px;}.ds-video__play{width:64px;height:64px;}.ds-video__play svg{width:26px;height:26px;}.ds-video__badge{left:10px;bottom:10px;font-size:.62rem;padding:5px 10px;}}
+@media(prefers-reduced-motion:reduce){.ds-video__play{transition:none;}}
 </style>
 </head>
 <body>
@@ -179,6 +217,35 @@ body{padding-top:52px;}
               <li>Ensure 100% data sovereignty with secure, compliant facilities.</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DISCOVER OUR VISION (v37) ================= -->
+    <section class="section" id="discover-our-vision" aria-labelledby="discover-vision-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker"><span class="dot"></span> Our Vision</span>
+          <h2 id="discover-vision-title">Discover Our Vision</h2>
+          <p>DADsync exists to build AI-powered digital infrastructure for Northeast India &mdash; starting in Dharmanagar, North Tripura.</p>
+        </div>
+
+        <div class="ds-video">
+          <div class="ds-video__frame" data-ds-video>
+            <img class="ds-video__thumb" src="images/dadsync-explainer-thumb.jpg" alt="DADsync explainer film &mdash; Building Northeast India&rsquo;s AI Future" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="ds-video__scrim" aria-hidden="true"></span>
+            <button type="button" class="ds-video__play" data-ds-play aria-label="Play the DADsync explainer video">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z" fill="currentColor"/></svg>
+            </button>
+            <span class="ds-video__badge">Official DADsync Film</span>
+          </div>
+          <noscript><p class="ds-video__fallback"><a href="https://youtu.be/jD_CPDvI3ws" target="_blank" rel="noopener">Watch the DADsync explainer video on YouTube</a></p></noscript>
+        </div>
+
+        <div class="ds-vision-copy">
+          <p><strong>Dharmanagar AI DataSync Private Limited (DADsync)</strong> was founded to close a structural gap: Northeast India generates enormous volumes of public and enterprise data, yet the compute, storage and intelligence layers that turn that data into decisions have always sat thousands of kilometres away. We are building them here, in the region.</p>
+          <p>Our mission is to deliver <strong>AI-powered paperless governance</strong>, <strong>municipality SaaS</strong>, <strong>secure data storage and disaster recovery</strong>, <strong>regional edge computing</strong>, an <strong>AI data hub</strong> and <strong>cloud infrastructure</strong> that are sovereign, low-latency and affordable for the institutions that serve this region.</p>
+          <p>Our vision is a Northeast India that no longer exports its data to be processed elsewhere &mdash; where a municipal office in Tripura, a research lab in Assam and a startup in Manipur all run on infrastructure built for them, in the region, by people from the region.</p>
         </div>
       </div>
     </section>
@@ -330,5 +397,127 @@ body{padding-top:52px;}
     };
   </script>
   <script src="https://udify.app/embed.min.js"></script>
+  <script>
+  /* DADSync v38: click-to-play for the official explainer video.
+     Nothing loads from YouTube until the visitor presses play.
+     The page CSP is the authority on whether an embedded player is allowed:
+     if frame-src does not permit youtube.com, no iframe is ever injected and
+     the section degrades to an in-place notice with a direct YouTube link. */
+  (function () {
+    var VIDEO_ID = 'jD_CPDvI3ws';
+    var WATCH_URL = 'https://youtu.be/' + VIDEO_ID;
+
+    function directiveTokens(csp, name) {
+      var parts = csp.split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var d = parts[i].trim();
+        if (!d) continue;
+        var tokens = d.split(/\s+/);
+        if (tokens[0].toLowerCase() === name) return tokens.slice(1);
+      }
+      return null;
+    }
+
+    /* Reads the page's own CSP meta tag and answers: may this page frame YouTube? */
+    function frameSrcAllowsYouTube() {
+      var metas = document.querySelectorAll('meta[http-equiv="Content-Security-Policy"]');
+      for (var i = 0; i < metas.length; i++) {
+        var csp = metas[i].getAttribute('content') || '';
+        var tokens = directiveTokens(csp, 'frame-src') ||
+                     directiveTokens(csp, 'child-src') ||
+                     directiveTokens(csp, 'default-src');
+        if (!tokens) continue;
+        for (var k = 0; k < tokens.length; k++) {
+          var src = tokens[k].toLowerCase();
+          if (src === '*' || src === 'https:' ||
+              src === 'https://www.youtube.com' || src === 'https://youtube.com' ||
+              src === 'https://*.youtube.com') return true;
+        }
+        return false;
+      }
+      return false;
+    }
+
+    /* Honest degradation: no broken icon, no empty black box, no fake player. */
+    function showNotice(frame) {
+      if (!frame || frame.getAttribute('data-ds-state') === 'notice') return;
+      frame.setAttribute('data-ds-state', 'notice');
+      var notice = document.createElement('div');
+      notice.className = 'ds-video__notice';
+      notice.innerHTML =
+        '<span class="ds-video__notice-label">Official DADsync Film</span>' +
+        '<span class="ds-video__notice-title">Building Northeast India\u2019s AI Future</span>' +
+        '<span class="ds-video__notice-text">The DADsync film is hosted on YouTube and opens in a new tab.</span>' +
+        '<a class="ds-video__notice-btn" href="' + WATCH_URL + '" target="_blank" rel="noopener">Watch on YouTube' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+      frame.appendChild(notice);
+    }
+
+    function play(frame) {
+      if (!frame || frame.getAttribute('data-ds-loaded') === '1') return;
+      if (!frameSrcAllowsYouTube()) { showNotice(frame); return; }
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/' + VIDEO_ID + '?rel=0&autoplay=1';
+      iframe.title = 'DADsync official explainer video \u2014 Building Northeast India\u2019s AI Future';
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('allowfullscreen', '');
+      frame.setAttribute('data-ds-state', 'playing');
+      frame.setAttribute('data-ds-loaded', '1');
+      frame.innerHTML = '';
+      frame.appendChild(iframe);
+    }
+
+    /* Never let a failed poster render as a broken-image icon. */
+    var thumbs = document.querySelectorAll('.ds-video__thumb');
+    for (var i = 0; i < thumbs.length; i++) {
+      thumbs[i].addEventListener('error', function () { this.style.display = 'none'; });
+    }
+
+    /* Apply the honest state immediately: the CSP decides, not a click. */
+    function init() {
+      var frames = document.querySelectorAll('[data-ds-video]');
+      for (var j = 0; j < frames.length; j++) {
+        if (!frameSrcAllowsYouTube()) showNotice(frames[j]);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    /* Belt and braces: if a frame is ever blocked at runtime, degrade in place. */
+    document.addEventListener('securitypolicyviolation', function (e) {
+      if (!e || !e.violatedDirective) return;
+      var d = e.violatedDirective;
+      if (d.indexOf('frame-src') === -1 && d.indexOf('child-src') === -1) return;
+      var f = document.querySelector('[data-ds-video]');
+      if (f) showNotice(f);
+    });
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var btn = t.closest('[data-ds-play]');
+      if (btn) {
+        var frame = btn.closest('[data-ds-video]');
+        if (frame) { e.preventDefault(); play(frame); }
+        return;
+      }
+      var cta = t.closest('[data-ds-play-cta]');
+      if (cta) {
+        /* When the embed is not permitted, let the anchor open YouTube itself. */
+        if (!frameSrcAllowsYouTube()) return;
+        var f2 = document.querySelector('[data-ds-video]');
+        if (f2) {
+          e.preventDefault();
+          play(f2);
+          f2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    });
+  })();
+  </script>
 </body>
 </html>
