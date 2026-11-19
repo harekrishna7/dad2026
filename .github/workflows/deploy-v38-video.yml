@@ -1,0 +1,95 @@
+name: Deploy v38 video sections (production, exact bytes)
+
+# PRODUCTION deploy of the approved v38 change set to `main`.
+#
+# Scope is deliberately narrow: the three pages that carry the official
+# explainer video section (index.html, about.html, services.html) plus the
+# local poster asset they reference. Every other page is left untouched.
+#
+# Each file is fetched from its stored /sites/ URL, the CDN media-guard shim
+# is stripped, and the result must reproduce the recorded size + MD5 exactly
+# or the run fails before committing anything.
+#
+# This workflow never edits a CSP tag, never deletes a file, and never touches
+# DNS, hosting or Firebase configuration.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy-v38:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fetch approved build and gate on size plus MD5
+        env:
+          BASE: https://static.teamily.ai/sites/77759200-3a04-402a-80a3-1c1ed69376ab/documents/dadsync-v38-prod
+          TK: c2l0ZTo3Nzc1OTIwMC0zYTA0LTQwMmEtODBhMy0xYzFlZDY5Mzc2YWIvZG9jdW1lbnRzL2RhZHN5bmMtdjM4LXByb2Q6MTc5NTA3OTYzOQ.NGIxZmE2NTI2ZjNhMDQ0ZWRhNTA3OWVkMzNjOWY3OWI
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, sys, urllib.request
+
+          BASE = os.environ["BASE"]
+          TK = os.environ["TK"]
+
+          EXPECTED = json.loads("""[
+            {"path":"index.html","md5":"5b267b3e132f7b155c0bccf63cca8c4f","size":134420},
+            {"path":"about.html","md5":"2f0bda7ba98ac89666d7aee478d2b38e","size":31249},
+            {"path":"services.html","md5":"230e4fac8a0b533d8babdf2a47a40582","size":37890},
+            {"path":"images/dadsync-explainer-thumb.jpg","md5":"baaec1e5fd66a2c4973d6d4d5ec3c319","size":210149}
+          ]""")
+
+          def strip_shim(text):
+              i = text.find('data-tmly-media-guard="1"')
+              if i == -1:
+                  return text
+              a = text.rfind("<script", 0, i)
+              b = text.find("</script>", i) + len("</script>")
+              return text[:a] + text[b:]
+
+          failures = []
+          for item in EXPECTED:
+              path = item["path"]
+              url = "%s/%s?tk=%s" % (BASE, path, TK)
+              raw = urllib.request.urlopen(url, timeout=120).read()
+              if path.endswith(".html"):
+                  body = strip_shim(raw.decode("utf-8")).encode("utf-8")
+              else:
+                  body = raw
+              got_md5 = hashlib.md5(body).hexdigest()
+              if len(body) != item["size"] or got_md5 != item["md5"]:
+                  failures.append("%s: got %d/%s want %d/%s"
+                                  % (path, len(body), got_md5, item["size"], item["md5"]))
+                  continue
+              os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+              with open(path, "wb") as fh:
+                  fh.write(body)
+              print("OK %s %d %s" % (path, len(body), got_md5))
+
+          if failures:
+              print("EXACT-BYTES GATE FAILED:")
+              for f in failures:
+                  print("  " + f)
+              sys.exit(1)
+          print("All 4 files reproduced exactly.")
+          PY
+
+      - name: Commit and push to main
+        run: |
+          git config user.name "DADsync Deploy Bot"
+          git config user.email "deploy@dadsync.in"
+          git add index.html about.html services.html images/dadsync-explainer-thumb.jpg
+          if git diff --cached --quiet; then
+            echo "Nothing to commit - main already matches the approved build."
+            exit 0
+          fi
+          git commit -m "feat(video): official explainer video sections on index/about/services (v38)"
+          git push origin HEAD:main
