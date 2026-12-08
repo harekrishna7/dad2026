@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tripura Police Implementation Proposal — DADsync Smart Police 2030</title>
+<meta name="description" content="Tripura Police concept note and implementation proposal for DADsync Smart Police 2030: six-stage plan from HQ demonstration to supervised administrative pilot and evaluation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">DS</span>
+      <span class="brand-text">
+        <span class="brand-name">DADsync Smart Police 2030</span>
+        <span class="brand-sub">Dharmanagar AI DataSync Pvt. Ltd.</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="prd.html">PRD</a>
+      <a href="tripura.html" class="active">Tripura</a>
+      <a href="northeast.html">Northeast</a>
+      <a href="security.html">Security</a>
+      <a href="business.html">Business</a>
+      <a href="team.html">Team</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Overview</a> / Document 02</div>
+    <h1>Tripura Police Implementation Proposal</h1>
+    <p>Concept note and staged implementation proposal for a supervised administrative pilot with Tripura Police. Prepared for discussion with Tripura Police Headquarters and the Home Department.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout warn">
+      <p><strong>Status of this document.</strong> This is an <strong>unsolicited proposal for discussion</strong>, prepared by Dharmanagar AI DataSync Private Limited. It does not represent an agreement, an appointment, a procurement, an approval or an endorsement by Tripura Police, the Home Department or the Government of Tripura. No pilot has been agreed, no data has been shared, and no deployment exists.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Part A · Concept Note</div>
+      <h2>Why Tripura, and why administrative digitisation first</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>State context</h3>
+        <p>Tripura is a small, densely administered state with a four-district structure and a police organisation that serves both urban and remote hill and border-adjacent areas. Administrative load is concentrated: a relatively small number of offices handle a high volume of personnel, fleet, facility and correspondence records.</p>
+        <ul class="clean">
+          <li>Administrative records are largely paper and spreadsheet based at station level.</li>
+          <li>District and HQ consolidation is manual and periodic.</li>
+          <li>Bengali and English are both required for day-to-day administrative work.</li>
+          <li>Connectivity varies between district headquarters and remote stations.</li>
+        </ul>
+        <p class="small mb-0">State-specific figures are deliberately not stated here; they must be confirmed with the department rather than assumed.</p>
+      </div>
+      <div class="card">
+        <h3>Why DADsync proposes Tripura first</h3>
+        <ul class="clean">
+          <li><strong>Proximity.</strong> DADsync is headquartered in Dharmanagar, North Tripura — in-person support during a pilot is practical and low-cost.</li>
+          <li><strong>Language fit.</strong> A Bengali-and-English interface can be built and refined with local users directly.</li>
+          <li><strong>Manageable pilot scale.</strong> One district office and one or two stations is a scope that can be supervised closely.</li>
+          <li><strong>Honest starting point.</strong> A small, contained pilot produces evidence before any larger commitment is discussed.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>What is being proposed, precisely.</strong> Not a state-wide system. A <strong>supervised administrative pilot</strong> at one District Police Office and one or two Police Stations, using administrative modules only, for a defined period, under a written agreement, with the department retaining full control of data and the right to stop at any stage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Part B · Scope Boundary</div>
+      <h2>What the pilot covers — and what it does not</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>In scope for the pilot</h3>
+        <ul class="clean">
+          <li>Digital Police Office — inward/outward register and file movement</li>
+          <li>Personnel &amp; Duty Management — roster, leave, posting records</li>
+          <li>Vehicle Management — fleet register, fuel and maintenance logs</li>
+          <li>Administrative Incident Reporting — facility and staffing issues</li>
+          <li>HQ Officer Dashboard — role-scoped administrative summaries</li>
+          <li>AI &amp; Document OCR — <em>only if</em> the department provides a document sample and accepts a measured-accuracy trial</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Explicitly out of scope</h3>
+        <ul class="clean">
+          <li>Crime reporting, FIR handling, investigation records</li>
+          <li>Any surveillance, monitoring, facial recognition or profiling capability</li>
+          <li>Access to CCTNS, ICJS or any confidential police database</li>
+          <li>Live operational or law-and-order command functions</li>
+          <li>Any automated decision affecting a person's rights or liberty</li>
+          <li>Public-facing citizen services during the pilot</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Part C · Implementation Plan</div>
+      <h2>Six stages, each gated on departmental agreement</h2>
+      <p>No stage begins until the previous stage's outcome is accepted by the department. The department may pause or stop the engagement at any stage without obligation to continue.</p>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <h4>Stage 1 — Demonstration to Tripura Police Headquarters and Home Department</h4>
+        <p>A structured demonstration of the existing prototype, presented honestly with the A–E status classification visible on screen. The demonstration shows administrative modules only, on demonstration data, and states clearly which features are simulated.</p>
+        <p class="meta">Output: demonstration session, written product brief, questions and concerns recorded</p>
+        <p class="meta">Gate: department indicates whether it wishes to proceed to requirements assessment</p>
+      </li>
+      <li>
+        <h4>Stage 2 — Requirements assessment and stakeholder consultation</h4>
+        <p>Working sessions with the offices that would actually use the system. The purpose is to replace assumptions with the department's real administrative workflows, register formats, approval chains and language requirements.</p>
+        <p class="meta">Output: requirements assessment report, agreed module shortlist, agreed data classes</p>
+        <p class="meta">Gate: department confirms the shortlist and the data classes it is willing to include</p>
+      </li>
+      <li>
+        <h4>Stage 3 — Select one District Police Office and 1–2 Police Stations for a supervised administrative pilot</h4>
+        <p>The department nominates the pilot sites. DADsync prepares the environment, provisions role-based accounts under departmental supervision, and configures registers to match the nominated offices' actual formats.</p>
+        <p class="meta">Output: pilot site nomination, configured environment, user role matrix, orientation sessions</p>
+        <p class="meta">Gate: written pilot agreement signed; hosting environment approved in writing</p>
+      </li>
+      <li>
+        <h4>Stage 4 — 30–90 day UAT, subject to government agreement</h4>
+        <p>A supervised user acceptance test of the agreed duration. Pilot staff use the system for their real administrative work alongside existing records. DADsync provides on-site and remote support, logs every issue, and reports weekly.</p>
+        <p class="meta">Output: weekly status reports, issue log with resolution status, UAT report against agreed acceptance criteria</p>
+        <p class="meta">Gate: department accepts the UAT report, or directs remediation and re-test</p>
+      </li>
+      <li>
+        <h4>Stage 5 — Independent security assessment, written approvals and evaluation</h4>
+        <p>An independent VAPT by an auditor acceptable to the department, covering the pilot environment and its data flows. Findings are remediated and re-tested. Compliance documentation — DPDP Act alignment, retention and deletion policy, disaster recovery plan — is submitted for departmental review.</p>
+        <p class="meta">Output: VAPT report, remediation evidence, compliance dossier, evaluation report</p>
+        <p class="meta">Gate: no open critical or high findings; written departmental approval for any further use</p>
+      </li>
+      <li>
+        <h4>Stage 6 — Consider state-level expansion after successful evaluation</h4>
+        <p>Only if Stages 1–5 are completed and accepted does DADsync propose expansion — and then as a separate, costed, department-led decision covering additional districts and modules.</p>
+        <p class="meta">Output: expansion proposal with scope, cost, timeline and support model</p>
+        <p class="meta">Gate: fresh written approval for expansion; pilot approval does not carry forward automatically</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Part D · HQ Demonstration Proposal</div>
+      <h2>What a demonstration session would contain</h2>
+      <p>A 45–60 minute session, structured so that the department can judge the product honestly and ask hard questions.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Segment</th><th>Duration</th><th>Content</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Context and positioning</td><td>5 min</td><td>Who DADsync is, what is proposed, and an explicit statement that DADsync is not an appointed vendor and no approval exists.</td></tr>
+          <tr><td>2. Status disclosure</td><td>5 min</td><td>The A–E status legend explained, and which modules fall into which category today.</td></tr>
+          <tr><td>3. Digital Police Office walkthrough</td><td>8 min</td><td>Inward/outward register, file movement, correspondence search.</td></tr>
+          <tr><td>4. Personnel &amp; Duty Management walkthrough</td><td>8 min</td><td>Personnel record, roster, leave request and approval flow.</td></tr>
+          <tr><td>5. Vehicle Management walkthrough</td><td>6 min</td><td>Fleet register, fuel and maintenance log, expiry alerts.</td></tr>
+          <tr><td>6. Administrative Incident Reporting</td><td>6 min</td><td>Intake, categorisation, assignment, status trail.</td></tr>
+          <tr><td>7. HQ Officer Dashboard</td><td>6 min</td><td>Role-scoped administrative summaries on demonstration data.</td></tr>
+          <tr><td>8. Document OCR — labelled as simulated</td><td>5 min</td><td>The intended verification workflow, with the simulation stated on screen and verbally.</td></tr>
+          <tr><td>9. Security and compliance approach</td><td>6 min</td><td>RBAC, MFA, encryption, audit logs, retention, VAPT, hosting, integration authorisation.</td></tr>
+          <tr><td>10. Proposed pilot and next steps</td><td>5 min</td><td>The six stages, what the department would need to provide, and what DADsync would commit to.</td></tr>
+          <tr><td>11. Questions</td><td>Open</td><td>Unscripted. Concerns recorded in writing and answered in a follow-up note.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>Demonstration ground rules DADsync proposes to follow.</strong> No live government data on screen. No claim of approval, partnership or deployment. Simulated features labelled as simulated, on screen. Every question answered in writing afterwards, including the ones DADsync cannot yet answer.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Part E · Pilot Scope &amp; Deliverables</div>
+      <h2>What the department receives</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Pilot configuration</h3>
+        <ul class="clean">
+          <li><strong>Sites:</strong> 1 District Police Office + 1–2 Police Stations (department-nominated)</li>
+          <li><strong>Modules:</strong> 5 administrative modules, plus OCR only on agreed terms</li>
+          <li><strong>Duration:</strong> 30–90 days UAT, subject to government agreement</li>
+          <li><strong>Users:</strong> nominated administrative staff at the pilot sites</li>
+          <li><strong>Languages:</strong> Bengali and English</li>
+          <li><strong>Hosting:</strong> government-approved environment, in India</li>
+          <li><strong>Cost to department:</strong> to be agreed in writing before Stage 3; no charge is asserted in this document</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Deliverables</h3>
+        <ul class="clean">
+          <li>Configured pilot environment with role-based accounts</li>
+          <li>User role matrix and access-control documentation</li>
+          <li>Orientation sessions and quick-reference guides (Bengali and English)</li>
+          <li>Weekly status reports during UAT</li>
+          <li>Issue log with resolution status</li>
+          <li>UAT report against agreed acceptance criteria</li>
+          <li>Independent VAPT report and remediation evidence</li>
+          <li>Compliance dossier: retention, deletion, DR, DPDP alignment</li>
+          <li>Evaluation report and, if accepted, a separate expansion proposal</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>What DADsync does not commit to in this document.</strong> No delivery date, no price, no service-level figure and no accuracy percentage is stated here. Each of these depends on the department's requirements assessment, hosting decision and approval timeline, and will be proposed in writing after Stage 2.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Part F · Risk Register</div>
+      <h2>Known risks and proposed mitigations</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Risk</th><th>Impact</th><th>Proposed mitigation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Departmental capacity to participate in requirements and UAT</td><td>Pilot slips or produces weak evidence</td><td>Keep pilot scope small; agree a named point of contact and a realistic session calendar up front</td></tr>
+          <tr><td>Connectivity at remote pilot sites</td><td>Poor user experience, low adoption</td><td>Low-bandwidth design; offline-tolerant data entry considered in Stage 2</td></tr>
+          <tr><td>Data classification uncertainty</td><td>Risk of including data that should not be in scope</td><td>Data classes agreed in writing at Stage 2; administrative-only boundary enforced in configuration</td></tr>
+          <tr><td>Hosting approval delay</td><td>Pilot cannot start</td><td>Stage 3 gate requires written hosting approval; no departmental data processed before it</td></tr>
+          <tr><td>OCR accuracy below expectation</td><td>Module perceived as not working</td><td>Measure on departmental sample first; human verification mandatory; no accuracy claim before measurement</td></tr>
+          <tr><td>Perception of overreach by a private vendor</td><td>Loss of trust</td><td>Explicit scope boundary, no surveillance capability, department-controlled data, right to stop at any stage</td></tr>
+          <tr><td>Change in departmental priorities</td><td>Engagement paused</td><td>Modular design allows pause and resume without rework; documentation handed over on request</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Part G · Contact</div>
+      <h2>Proposal submitted by</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Dharmanagar AI DataSync Private Limited</h3>
+        <ul class="clean">
+          <li><strong>Founder &amp; CEO:</strong> Shivom Debnath</li>
+          <li><strong>Address:</strong> Dharmanagar, North Tripura 799250</li>
+          <li><strong>Phone:</strong> +91 93667 55056 / +91 60336 15231</li>
+          <li><strong>Email:</strong> dharmanagaraidatasync@zohomail.in</li>
+          <li><strong>Website:</strong> <a href="https://www.dadsync.in">www.dadsync.in</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Proposed next step</h3>
+        <p>A demonstration session at Tripura Police Headquarters, at a date and format convenient to the department, with the Home Department invited.</p>
+        <p class="small mb-0">DADsync will bring the prototype, the status disclosure, the security approach and this proposal. No data, access or commitment is requested at the demonstration stage.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="northeast.html">Next: Northeast Expansion Strategy</a>
+      <a class="btn btn-outline" href="security.html">Security &amp; Compliance</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>DADsync Smart Police 2030</h4>
+        <p>AI-Powered Police Administration &amp; Digital Governance Platform.<br>Transforming Police Administration Across Northeast India.</p>
+        <p class="small" style="color:#8FA3BE">A proposed product vertical of Dharmanagar AI DataSync Private Limited. DADsync is a proposed technology provider, not an appointed government vendor.</p>
+      </div>
+      <div>
+        <h4>Documents</h4>
+        <ul>
+          <li><a href="prd.html">Product Requirements</a></li>
+          <li><a href="tripura.html">Tripura Proposal</a></li>
+          <li><a href="northeast.html">Northeast Strategy</a></li>
+          <li><a href="security.html">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li>Dharmanagar AI DataSync Private Limited</li>
+          <li>Dharmanagar, North Tripura 799250</li>
+          <li><a href="https://www.dadsync.in">www.dadsync.in</a></li>
+          <li>Founder: Shivom Debnath</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dharmanagar AI DataSync Private Limited. Review draft — not for public distribution.</span>
+      <span>Concept stage · No government approval or deployment claimed</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

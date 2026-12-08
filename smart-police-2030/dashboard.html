@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Dashboard — DADsync Smart Police 2030</title>
+<meta name="description" content="Project dashboard for DADsync Smart Police 2030: status, development progress, milestones, state-wise outreach, meetings, proposals, responses, pending approvals, technical readiness and budget.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">DS</span>
+      <span class="brand-text">
+        <span class="brand-name">DADsync Smart Police 2030</span>
+        <span class="brand-sub">Dharmanagar AI DataSync Pvt. Ltd.</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="prd.html">PRD</a>
+      <a href="tripura.html">Tripura</a>
+      <a href="northeast.html">Northeast</a>
+      <a href="security.html">Security</a>
+      <a href="business.html">Business</a>
+      <a href="team.html">Team</a>
+      <a href="dashboard.html" class="active">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Overview</a> / Document 07</div>
+    <h1>Project Dashboard</h1>
+    <p>Single view of project status, development progress, milestones, state-wise outreach, meetings, proposals, responses, pending approvals, technical readiness and budget.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout warn">
+      <p><strong>Baseline as at December 2026.</strong> This dashboard reflects the honest starting position: prototype only, no government engagement, no approvals, no revenue, one person on the team. Figures are updated as real events occur — not projected forward as if they had happened.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">1. Project Status</div>
+      <h2>At a glance</h2>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="value">Concept</div>
+        <div class="label">Project stage</div>
+      </div>
+      <div class="stat">
+        <div class="value">16</div>
+        <div class="label">Modules defined (8 prototype + 8 proposed)</div>
+      </div>
+      <div class="stat">
+        <div class="value">1 <small>/ 9</small></div>
+        <div class="label">Roles filled (8 vacant)</div>
+      </div>
+      <div class="stat">
+        <div class="value">0</div>
+        <div class="label">Government approvals</div>
+      </div>
+      <div class="stat">
+        <div class="value">0</div>
+        <div class="label">Signed pilots or contracts</div>
+      </div>
+      <div class="stat">
+        <div class="value">8</div>
+        <div class="label">State proposals prepared</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2 mt-32">
+      <div class="card">
+        <h3>Project status summary</h3>
+        <ul class="clean">
+          <li><strong>Stage:</strong> Concept and prototype. Pre-deployment.</li>
+          <li><strong>Product definition:</strong> Complete for this review round — PRD, architecture, module catalogue, security framework.</li>
+          <li><strong>Prototype:</strong> Front-end demonstration covering eight administrative modules on fictional demonstration data. <a href="prototype.html">Open the existing working prototype</a>.</li>
+          <li><strong>Backend:</strong> Not started. No production data store, authentication or audit logging exists.</li>
+          <li><strong>Government engagement:</strong> None. No proposal has been sent; no response received.</li>
+          <li><strong>Team:</strong> Founder only. Eight specialist roles vacant.</li>
+          <li><strong>Funding:</strong> Not secured.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Immediate priorities</h3>
+        <ul class="clean">
+          <li>Approve this review package and the product positioning</li>
+          <li>Decide the hiring sequence and secure funding for it</li>
+          <li>Begin Tripura outreach with the HQ demonstration request</li>
+          <li>Commission the technical architecture and security design</li>
+          <li>Prepare the requirements assessment kit for departmental sessions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Existing working prototype.</strong> The prototype reviewed for this package is included unchanged as <a href="prototype.html">prototype.html</a>. It is a browser-only front-end demonstration on fictional demo data — no server, no database, no network calls and no persistence. Authentication, RBAC, audit logging, OCR, EV telemetry and all government integrations are simulated or absent. See the <a href="index.html">overview page</a> for the module-by-module real-vs-simulated review.</p>
+    </div>
+
+    <div class="notice-card" role="note" aria-label="Demo Safety and Usage Notice">
+      <div class="notice-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.6 4.6 5.5v5.9c0 4.6 3.1 8.4 7.4 9.9 4.3-1.5 7.4-5.3 7.4-9.9V5.5L12 2.6Z"/>
+          <path d="M9.1 12.1l2.1 2.1 3.9-4.1"/>
+        </svg>
+      </div>
+      <div class="notice-body">
+        <h3>Demo Safety &amp; Usage Notice <span class="notice-tag">Read before use</span></h3>
+        <p>This prototype is presented strictly for demonstration, evaluation and stakeholder feedback purposes. It uses sample or illustrative data only and is not connected to any live police database or operational system. It must not be used for real policing, surveillance, investigation or law-enforcement decisions. This is not a production-ready or security-certified deployment. Any actual deployment will require official authorization, security audits, privacy safeguards, legal compliance and approval from the concerned Police Department.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">2. Development Progress</div>
+      <h2>Module build status</h2>
+      <p>Progress is measured against the module's own definition of done, not against the existence of a screen. A module with a prototype interface but no backend is not "built".</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Prototype modules (01–08)</h3>
+
+        <div class="progress-row">
+          <div class="pr-head"><span>01 · Digital Police Office</span><span>Prototype · 25%</span></div>
+          <div class="bar"><i class="b-amber" style="width:25%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>02 · Personnel &amp; Duty Management</span><span>Prototype · 25%</span></div>
+          <div class="bar"><i class="b-amber" style="width:25%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>03 · Vehicle Management</span><span>Prototype · 25%</span></div>
+          <div class="bar"><i class="b-amber" style="width:25%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>04 · Administrative Incident Reporting</span><span>Prototype · 25%</span></div>
+          <div class="bar"><i class="b-amber" style="width:25%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>05 · AI &amp; Document OCR</span><span>Simulated · 10%</span></div>
+          <div class="bar"><i class="b-amber" style="width:10%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>06 · HQ Officer Dashboard</span><span>Prototype · 25%</span></div>
+          <div class="bar"><i class="b-amber" style="width:25%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>07 · Proposed EV Fleet Management</span><span>Proposed concept screen · 10%</span></div>
+          <div class="bar"><i class="b-amber" style="width:10%"></i></div>
+        </div>
+        <div class="progress-row mb-0">
+          <div class="pr-head"><span>08 · Citizen Service Portal</span><span>Prototype · 25%</span></div>
+          <div class="bar"><i class="b-amber" style="width:25%"></i></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Proposed modules (09–16)</h3>
+
+        <div class="progress-row">
+          <div class="pr-head"><span>09 · Training &amp; Skill Management</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>10 · Asset &amp; Infrastructure Management</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>11 · Citizen Grievance &amp; Service Management</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>12 · AI Police Administration Assistant</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>13 · Northeast Police HQ Analytics</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>14 · Disaster Preparedness Coordination</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="progress-row">
+          <div class="pr-head"><span>15 · Digital Circular &amp; Policy Repository</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+        <div class="progress-row mb-0">
+          <div class="pr-head"><span>16 · Budget &amp; Procurement Tracking</span><span>Proposed · 0%</span></div>
+          <div class="bar"><i style="width:0%"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-24">
+      <h3>Platform-level progress</h3>
+      <div class="grid grid-2">
+        <div>
+          <div class="progress-row">
+            <div class="pr-head"><span>Product definition (PRD, architecture, security)</span><span>Complete</span></div>
+            <div class="bar"><i class="b-green" style="width:100%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="pr-head"><span>Front-end prototype</span><span>Partial</span></div>
+            <div class="bar"><i class="b-amber" style="width:30%"></i></div>
+          </div>
+          <div class="progress-row mb-0">
+            <div class="pr-head"><span>Backend foundation (storage, RBAC, MFA, audit)</span><span>Not started</span></div>
+            <div class="bar"><i style="width:0%"></i></div>
+          </div>
+        </div>
+        <div>
+          <div class="progress-row">
+            <div class="pr-head"><span>OCR pipeline (real)</span><span>Not started</span></div>
+            <div class="bar"><i style="width:0%"></i></div>
+          </div>
+          <div class="progress-row">
+            <div class="pr-head"><span>Independent VAPT</span><span>Not started</span></div>
+            <div class="bar"><i style="width:0%"></i></div>
+          </div>
+          <div class="progress-row mb-0">
+            <div class="pr-head"><span>Government integrations</span><span>Not authorised</span></div>
+            <div class="bar"><i style="width:0%"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">3. Milestones</div>
+      <h2>Milestone tracker</h2>
+      <p>All milestones are pending. None has been started, because the internal dependencies — hiring and funding — are not yet resolved.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Milestone</th><th>Owner role</th><th>Status</th><th>Blocker</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>M1</td><td>PRD and module catalogue finalised</td><td>Product Manager</td><td><span class="badge badge-b">In review</span></td><td>Founder approval of this package</td></tr>
+          <tr><td>M2</td><td>Technical architecture and security design</td><td>Technical Lead</td><td><span class="badge badge-e">Pending</span></td><td>Technical Lead vacant</td></tr>
+          <tr><td>M3</td><td>Backend foundation</td><td>Backend Developer</td><td><span class="badge badge-e">Pending</span></td><td>Backend Developer vacant; funding</td></tr>
+          <tr><td>M4</td><td>Modules 01–04 on real backend</td><td>Backend + Frontend</td><td><span class="badge badge-e">Pending</span></td><td>M3</td></tr>
+          <tr><td>M5</td><td>HQ dashboard on live aggregation</td><td>Frontend + Backend</td><td><span class="badge badge-e">Pending</span></td><td>M4</td></tr>
+          <tr><td>M6</td><td>OCR pipeline with human verification</td><td>AI / OCR Developer</td><td><span class="badge badge-e">Pending</span></td><td>AI/OCR Developer vacant</td></tr>
+          <tr><td>M7</td><td>Pilot environment configured and approved</td><td>Technical Lead</td><td><span class="badge badge-e">Pending</span></td><td>Written hosting approval</td></tr>
+          <tr><td>M8</td><td>Pilot UAT completed</td><td>Product Manager</td><td><span class="badge badge-e">Pending</span></td><td>M7; departmental agreement</td></tr>
+          <tr><td>M9</td><td>Independent VAPT completed and remediated</td><td>Security Consultant</td><td><span class="badge badge-e">Pending</span></td><td>Security Consultant vacant; funding</td></tr>
+          <tr><td>M10</td><td>Evaluation report and expansion proposal</td><td>Product Manager</td><td><span class="badge badge-e">Pending</span></td><td>M8, M9</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">4. State-wise Outreach</div>
+      <h2>Outreach, proposals, responses and approvals</h2>
+      <p>The honest baseline: eight proposals prepared, none sent, no responses, no approvals. Each state is tracked independently.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>State</th><th>Proposal</th><th>Outreach sent</th><th>Meetings held</th><th>Response</th><th>Pending approval</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Tripura</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Demonstration request</td></tr>
+          <tr><td>Assam</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Introductory briefing</td></tr>
+          <tr><td>Meghalaya</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Introductory briefing</td></tr>
+          <tr><td>Mizoram</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Introductory briefing</td></tr>
+          <tr><td>Manipur</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Scoping discussion</td></tr>
+          <tr><td>Nagaland</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Introductory briefing</td></tr>
+          <tr><td>Arunachal Pradesh</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Introductory briefing</td></tr>
+          <tr><td>Sikkim</td><td>Prepared</td><td>No</td><td>0</td><td>None</td><td>Introductory briefing</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid grid-3 mt-24">
+      <div class="stat">
+        <div class="value">8</div>
+        <div class="label">Proposals prepared</div>
+      </div>
+      <div class="stat">
+        <div class="value">0</div>
+        <div class="label">Proposals submitted</div>
+      </div>
+      <div class="stat">
+        <div class="value">0</div>
+        <div class="label">Responses received</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">5. Meetings &amp; Approvals</div>
+      <h2>Meeting log and pending approvals</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Meeting log</h3>
+        <p class="small">No departmental meetings have been held. The log below is the structure that will be maintained once outreach begins.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>With</th><th>Purpose</th><th>Outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>—</td><td>—</td><td>No meetings recorded</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Pending approvals</h3>
+        <ul class="clean">
+          <li><strong>Internal:</strong> Founder approval of this review package — <em>pending</em></li>
+          <li><strong>Internal:</strong> Hiring plan and funding decision — <em>pending</em></li>
+          <li><strong>External:</strong> Tripura demonstration request — <em>not yet submitted</em></li>
+          <li><strong>External:</strong> Written pilot agreement — <em>not applicable yet</em></li>
+          <li><strong>External:</strong> Written hosting approval — <em>not applicable yet</em></li>
+          <li><strong>External:</strong> CCTNS / ICJS integration authorisation — <em>not requested</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">6. Technical Readiness</div>
+      <h2>Readiness assessment</h2>
+      <p>Readiness is assessed against what a department would need before allowing the system near its data. On that standard, the platform is not ready — and this dashboard says so.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Readiness area</th><th>Requirement</th><th>Current state</th><th>Ready?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Product definition</td><td>PRD, architecture, module catalogue</td><td>Complete for this review round</td><td><span class="badge badge-a">Yes</span></td></tr>
+          <tr><td>Prototype</td><td>Demonstrable administrative modules</td><td>Eight modules, fictional demonstration data, no backend</td><td><span class="badge badge-b">Partial</span></td></tr>
+          <tr><td>Backend</td><td>Data store, APIs, workflow</td><td>Not started</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>Authentication &amp; RBAC</td><td>MFA, server-side authorisation</td><td>Not built (prototype auth is simulated)</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>Audit logging</td><td>Immutable, append-only</td><td>Not built</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>Encryption</td><td>In transit and at rest</td><td>Not implemented</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>OCR pipeline</td><td>Real extraction with verification</td><td>Simulated only</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>Backup &amp; DR</td><td>Tested restore, documented runbook</td><td>Not built</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>Independent VAPT</td><td>Completed, critical/high remediated</td><td>Not commissioned</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>Hosting approval</td><td>Government-approved environment</td><td>Not requested</td><td><span class="badge badge-e">No</span></td></tr>
+          <tr><td>Government integrations</td><td>Written authorisation</td><td>Not requested</td><td><span class="badge badge-d">No</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger">
+      <p><strong>Readiness verdict.</strong> The platform is <strong>not ready</strong> for any deployment involving departmental data. It is ready for one thing: a demonstration of the prototype and a discussion of the proposal. That is the only claim this dashboard supports.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">7. Budget</div>
+      <h2>Budget position</h2>
+      <p>No budget has been approved and no funding has been secured. The categories below are the cost areas that must be funded; no amounts are stated because none has been agreed.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Cost area</th><th>What it covers</th><th>Status</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Team</td><td>Eight specialist roles — Technical Lead, Backend, Frontend, AI/OCR, UI/UX, Security, Product, BD</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>Backend development</td><td>Data store, APIs, RBAC, MFA, audit logging, workflow</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>OCR &amp; AI</td><td>OCR pipeline, extraction, verification workflow, assistant</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>Hosting</td><td>Government-approved environment, in India</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>Independent VAPT</td><td>Third-party security assessment and re-test</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>Compliance</td><td>DPDP alignment dossier, policy documentation, audit support</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>Pilot delivery</td><td>Configuration, orientation, on-site support, reporting</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>Outreach</td><td>Travel to eight states, meetings, proposal production</td><td>Unfunded</td><td>Not set</td></tr>
+          <tr><td>Contingency</td><td>Unforeseen build, security and engagement costs</td><td>Unfunded</td><td>Not set</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Budget honesty.</strong> No figure is stated in this dashboard because no figure has been agreed. Any number presented as a budget before the build plan and hiring plan are settled would be invented. The next step is to cost the build plan, then set the budget against it.</p>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="index.html">Back to Overview</a>
+      <a class="btn btn-outline" href="team.html">Team &amp; Delivery Plan</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>DADsync Smart Police 2030</h4>
+        <p>AI-Powered Police Administration &amp; Digital Governance Platform.<br>Transforming Police Administration Across Northeast India.</p>
+        <p class="small" style="color:#8FA3BE">A proposed product vertical of Dharmanagar AI DataSync Private Limited. DADsync is a proposed technology provider, not an appointed government vendor.</p>
+      </div>
+      <div>
+        <h4>Documents</h4>
+        <ul>
+          <li><a href="prd.html">Product Requirements</a></li>
+          <li><a href="tripura.html">Tripura Proposal</a></li>
+          <li><a href="northeast.html">Northeast Strategy</a></li>
+          <li><a href="security.html">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li>Dharmanagar AI DataSync Private Limited</li>
+          <li>Dharmanagar, North Tripura 799250</li>
+          <li><a href="https://www.dadsync.in">www.dadsync.in</a></li>
+          <li>Founder: Shivom Debnath</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dharmanagar AI DataSync Private Limited. Review draft — not for public distribution.</span>
+      <span>Concept stage · No government approval or deployment claimed</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

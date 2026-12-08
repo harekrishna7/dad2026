@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security &amp; Compliance — DADsync Smart Police 2030</title>
+<meta name="description" content="Security and compliance framework for DADsync Smart Police 2030: RBAC, MFA, encryption, immutable audit logs, retention and deletion, disaster recovery, VAPT, DPDP Act alignment, hosting and integration authorisation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">DS</span>
+      <span class="brand-text">
+        <span class="brand-name">DADsync Smart Police 2030</span>
+        <span class="brand-sub">Dharmanagar AI DataSync Pvt. Ltd.</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="prd.html">PRD</a>
+      <a href="tripura.html">Tripura</a>
+      <a href="northeast.html">Northeast</a>
+      <a href="security.html" class="active">Security</a>
+      <a href="business.html">Business</a>
+      <a href="team.html">Team</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Overview</a> / Document 04</div>
+    <h1>Security &amp; Compliance Framework</h1>
+    <p>The security posture proposed for DADsync Smart Police 2030. These are design commitments for the platform to be built — not claims about a system in production today.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout warn">
+      <p><strong>Status of these controls.</strong> The controls below are <strong>proposed design requirements</strong>. The current prototype is a front-end demonstration and does <strong>not</strong> implement production-grade security controls. No control described here should be represented as operating in a live environment until it has been built, independently tested and approved in writing by the department.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">1. Access Control</div>
+      <h2>Role-based access control and multi-factor authentication</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Role-based access control (RBAC)</h3>
+        <ul class="clean">
+          <li><strong>Server-side enforcement.</strong> Every request is authorised on the server against the user's role and organisational scope. Interface-level hiding is never the only control.</li>
+          <li><strong>Scope by unit.</strong> A station user is scoped to their station, a district user to their district, an HQ user to the state. Scope is a property of the account, not a filter the user can change.</li>
+          <li><strong>Least privilege.</strong> Accounts receive the minimum permission needed for their administrative function.</li>
+          <li><strong>Separation of duties.</strong> The person who creates a record is not necessarily the person who approves it.</li>
+          <li><strong>No shared accounts.</strong> Each user has an individual account; shared logins are prohibited.</li>
+          <li><strong>Break-glass access.</strong> Any DADsync support access is time-limited, department-approved, and fully audit-logged.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Multi-factor authentication (MFA)</h3>
+        <ul class="clean">
+          <li><strong>Mandatory for all departmental users.</strong> MFA is required at first login and cannot be disabled by the user.</li>
+          <li><strong>Second factor options.</strong> Time-based one-time code application or SMS one-time password, with the department choosing the acceptable method.</li>
+          <li><strong>Privileged accounts.</strong> Administrative and support accounts require MFA without exception.</li>
+          <li><strong>Session controls.</strong> Idle timeout, absolute session lifetime, and re-authentication for sensitive actions such as bulk export or role change.</li>
+          <li><strong>Credential hygiene.</strong> Password policy, lockout after repeated failures, and forced reset on suspected compromise.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">2. Data Protection</div>
+      <h2>Encryption, audit logging and data lifecycle</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Encryption</h3>
+        <ul class="clean">
+          <li><strong>In transit.</strong> TLS 1.2 or higher for all connections; no unencrypted endpoint.</li>
+          <li><strong>At rest.</strong> Encryption of all data stores, document storage and backups.</li>
+          <li><strong>Key management.</strong> Keys held separately from data, with rotation and documented custody.</li>
+          <li><strong>Document store.</strong> Uploaded administrative documents encrypted at rest with access controlled by the same role model as the records they belong to.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Immutable audit logs</h3>
+        <ul class="clean">
+          <li><strong>Append-only.</strong> Audit records cannot be edited or deleted by any user, including administrators.</li>
+          <li><strong>What is logged.</strong> Every create, read, update, delete, export, login, role change and permission change — with user, time, scope and record reference.</li>
+          <li><strong>Tamper evidence.</strong> Log integrity is verifiable, so gaps or alterations are detectable.</li>
+          <li><strong>Retention.</strong> Audit logs are retained for a period agreed with the department, independent of the retention of the records they describe.</li>
+          <li><strong>Departmental access.</strong> The department can review its own audit logs at any time.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Data retention</h3>
+        <ul class="clean">
+          <li><strong>Per record class.</strong> A retention period is defined for each class of administrative record, agreed with the department.</li>
+          <li><strong>Automatic enforcement.</strong> Retention is enforced by the system, not left to manual practice.</li>
+          <li><strong>Legal hold.</strong> Records under a departmental hold are exempted from scheduled deletion until the hold is lifted.</li>
+          <li><strong>No indefinite retention by default.</strong> Absence of a defined period is not treated as permission to keep data forever.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Data deletion</h3>
+        <ul class="clean">
+          <li><strong>On departmental request.</strong> The department can direct deletion of a defined data set at any time.</li>
+          <li><strong>Complete deletion.</strong> Deletion covers primary store, replicas, caches and backups within an agreed window.</li>
+          <li><strong>Certificate of deletion.</strong> A written confirmation of what was deleted and when is issued to the department.</li>
+          <li><strong>Exit deletion.</strong> On termination of any engagement, all departmental data is deleted and certified, unless the department directs otherwise in writing.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">3. Resilience</div>
+      <h2>Disaster recovery and backups</h2>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Backups</h3>
+        <ul class="clean">
+          <li>Automated daily backups of all data stores</li>
+          <li>Backups encrypted and stored separately from primary data</li>
+          <li>Backup integrity verified on a schedule</li>
+          <li>Restore procedure tested, not merely documented</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Recovery objectives</h3>
+        <ul class="clean">
+          <li>Recovery point objective (RPO) and recovery time objective (RTO) agreed with the department before go-live</li>
+          <li>No RPO or RTO figure is asserted in this document; both depend on the approved hosting environment</li>
+          <li>Restore rehearsal witnessed by departmental IT before production use</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Disaster recovery</h3>
+        <ul class="clean">
+          <li>Documented DR runbook covering loss of a node, a region and a data store</li>
+          <li>Rehearsed at least annually, with a written outcome report</li>
+          <li>Departmental notification procedure for any incident affecting availability or data</li>
+          <li>Post-incident review shared with the department</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">4. Assurance</div>
+      <h2>Independent security assessment (VAPT)</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Vulnerability assessment and penetration testing</h3>
+        <ul class="clean">
+          <li><strong>Independent auditor.</strong> VAPT is performed by an auditor acceptable to the department — not by DADsync itself.</li>
+          <li><strong>Scope.</strong> Application, APIs, authentication, authorisation, data stores, hosting configuration and data flows.</li>
+          <li><strong>Timing.</strong> Before any production use, and after any material change to the security surface.</li>
+          <li><strong>Remediation.</strong> Critical and high findings remediated and re-tested before go-live.</li>
+          <li><strong>Reporting.</strong> The full report and remediation evidence are provided to the department.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ongoing assurance</h3>
+        <ul class="clean">
+          <li>Periodic re-testing at an interval agreed with the department</li>
+          <li>Dependency and vulnerability monitoring with a patching process</li>
+          <li>Change control: security-relevant changes reviewed before release</li>
+          <li>Incident response procedure with defined notification timelines</li>
+          <li>Right of the department to commission its own audit at any time</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">5. Legal &amp; Regulatory</div>
+      <h2>DPDP Act alignment and data residency</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Digital Personal Data Protection Act alignment</h3>
+        <ul class="clean">
+          <li><strong>Purpose limitation.</strong> Personal data is processed only for the administrative purpose for which it was collected.</li>
+          <li><strong>Data minimisation.</strong> Only the fields needed for the administrative function are collected.</li>
+          <li><strong>Consent and notice.</strong> Where the Act requires consent or notice, the department's process governs and the platform supports it.</li>
+          <li><strong>Data principal rights.</strong> The platform supports correction and erasure requests routed through the department as data fiduciary.</li>
+          <li><strong>Breach notification.</strong> A documented process to notify the department promptly of any personal data breach.</li>
+          <li><strong>Role clarity.</strong> The department is the data fiduciary; DADsync acts as a data processor under the department's instructions.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Hosting and data residency</h3>
+        <ul class="clean">
+          <li><strong>Government-approved hosting.</strong> Deployment only in a hosting environment approved in writing by the department.</li>
+          <li><strong>Data residency in India.</strong> All departmental data stored and processed within India.</li>
+          <li><strong>No offshore processing.</strong> No departmental data is transferred outside India for processing, support or analytics.</li>
+          <li><strong>Tenancy isolation.</strong> Each state's data is isolated; no cross-state access without written authorisation from both states.</li>
+          <li><strong>Environment separation.</strong> Demonstration and test environments never contain production departmental data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">6. Integration Authorisation</div>
+      <h2>Government system integrations</h2>
+      <p>Any connection to a government system is a separate, authorised engagement. Nothing in this package authorises, requests or implies access to any government system today.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>System</th><th>Purpose if authorised</th><th>Required before any work</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CCTNS</td>
+            <td>Administrative data exchange where the owning authority permits</td>
+            <td>Formal written authorisation from the owning authority; agreed data fields; security review</td>
+            <td><span class="badge badge-d">D</span></td>
+          </tr>
+          <tr>
+            <td>ICJS</td>
+            <td>Administrative data exchange where the owning authority permits</td>
+            <td>Formal written authorisation from the owning authority; agreed data fields; security review</td>
+            <td><span class="badge badge-d">D</span></td>
+          </tr>
+          <tr>
+            <td>Other government systems</td>
+            <td>Any administrative integration the department directs</td>
+            <td>Written authorisation, scope definition and security review, case by case</td>
+            <td><span class="badge badge-d">D</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger">
+      <p><strong>Prohibited capabilities — permanent product constraints.</strong> Smart Police 2030 will not include, and DADsync will not build or propose: unauthorised surveillance; facial recognition; criminal profiling; predictive policing; automated decisions affecting a person's rights or liberty; or any access to confidential police databases. These are not configuration options — they are excluded from the product's design.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">7. Control Summary</div>
+      <h2>Control matrix</h2>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Control</th><th>Requirement</th><th>Verification</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Role-based access control</td><td>Server-side enforcement, scope by unit, least privilege</td><td>Role matrix test with departmental IT</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Multi-factor authentication</td><td>Mandatory for all departmental users</td><td>Login test across role types</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Encryption in transit</td><td>TLS 1.2+ on all endpoints</td><td>Configuration review and scan</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Encryption at rest</td><td>All stores, documents and backups</td><td>Configuration review</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Immutable audit logs</td><td>Append-only, tamper-evident, departmental access</td><td>Audit log spot-check across 20 actions</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Retention policy</td><td>Per record class, system-enforced</td><td>Policy review and enforcement test</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Deletion policy</td><td>On request, complete, certified</td><td>Deletion rehearsal with certificate</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Disaster recovery</td><td>Documented runbook, rehearsed annually</td><td>Restore rehearsal witnessed by departmental IT</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Independent VAPT</td><td>Before production; critical/high remediated</td><td>Auditor report reviewed by department</td><td><span class="badge badge-e">E</span></td></tr>
+          <tr><td>DPDP Act alignment</td><td>Purpose limitation, minimisation, breach process</td><td>Compliance dossier review</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>Government-approved hosting</td><td>Approved environment, data residency in India</td><td>Written hosting approval</td><td><span class="badge badge-e">E</span></td></tr>
+          <tr><td>CCTNS / ICJS integration</td><td>Formal written authorisation</td><td>Authorisation letter from owning authority</td><td><span class="badge badge-d">D</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="business.html">Next: Business Development</a>
+      <a class="btn btn-outline" href="team.html">Team &amp; Delivery Plan</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>DADsync Smart Police 2030</h4>
+        <p>AI-Powered Police Administration &amp; Digital Governance Platform.<br>Transforming Police Administration Across Northeast India.</p>
+        <p class="small" style="color:#8FA3BE">A proposed product vertical of Dharmanagar AI DataSync Private Limited. DADsync is a proposed technology provider, not an appointed government vendor.</p>
+      </div>
+      <div>
+        <h4>Documents</h4>
+        <ul>
+          <li><a href="prd.html">Product Requirements</a></li>
+          <li><a href="tripura.html">Tripura Proposal</a></li>
+          <li><a href="northeast.html">Northeast Strategy</a></li>
+          <li><a href="security.html">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li>Dharmanagar AI DataSync Private Limited</li>
+          <li>Dharmanagar, North Tripura 799250</li>
+          <li><a href="https://www.dadsync.in">www.dadsync.in</a></li>
+          <li>Founder: Shivom Debnath</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dharmanagar AI DataSync Private Limited. Review draft — not for public distribution.</span>
+      <span>Concept stage · No government approval or deployment claimed</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Requirements Document — DADsync Smart Police 2030</title>
+<meta name="description" content="Product Requirements Document for DADsync Smart Police 2030: scope, user roles, functional and non-functional requirements, module status matrix and acceptance criteria.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">DS</span>
+      <span class="brand-text">
+        <span class="brand-name">DADsync Smart Police 2030</span>
+        <span class="brand-sub">Dharmanagar AI DataSync Pvt. Ltd.</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html">Overview</a>
+      <a href="prd.html" class="active">PRD</a>
+      <a href="tripura.html">Tripura</a>
+      <a href="northeast.html">Northeast</a>
+      <a href="security.html">Security</a>
+      <a href="business.html">Business</a>
+      <a href="team.html">Team</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Overview</a> / Document 01</div>
+    <h1>Product Requirements Document</h1>
+    <p>DADsync Smart Police 2030 — AI-Powered Police Administration &amp; Digital Governance Platform. Version 0.1, review draft, prepared for internal review and departmental discussion.</p>
+  </div>
+</div>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td style="width:220px">Document</td><td>Product Requirements Document (PRD)</td></tr>
+          <tr><td>Product</td><td>DADsync Smart Police 2030</td></tr>
+          <tr><td>Owner</td><td>Dharmanagar AI DataSync Private Limited</td></tr>
+          <tr><td>Version / status</td><td>v0.1 — review draft, not approved for publication</td></tr>
+          <tr><td>Scope</td><td>Administrative police functions only. Excludes crime reporting, investigation, surveillance and any confidential police database.</td></tr>
+          <tr><td>Prepared</td><td>December 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">1. Purpose &amp; Problem</div>
+      <h2>Why this product is proposed</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Problem statement</h3>
+        <p>Police administration across Northeast India runs on a large volume of paper registers, spreadsheets and disconnected local records. The consequences are administrative, not operational:</p>
+        <ul class="clean">
+          <li>Personnel, duty and leave records are maintained separately at each station, so district and HQ views require manual consolidation.</li>
+          <li>Fleet and asset registers are updated by hand, making maintenance due-dates and document expiry easy to miss.</li>
+          <li>Scanned orders, circulars and registers are stored as images, so their content cannot be searched or reported on.</li>
+          <li>Administrative incident reports travel by paper and message, with no consistent status trail.</li>
+          <li>HQ reporting is periodic and retrospective rather than continuous.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Proposed response</h3>
+        <p>A single modular platform that digitises administrative record keeping at station level, rolls it up automatically to district and HQ, and applies document AI to make scanned administrative paper searchable.</p>
+        <ul class="clean">
+          <li><strong>One record, one source</strong> — entered once at the station, visible upward by permission.</li>
+          <li><strong>Modular adoption</strong> — a department can start with two or three modules.</li>
+          <li><strong>Administrative boundary</strong> — the platform deliberately excludes crime, investigation and surveillance functions.</li>
+          <li><strong>Approval-gated</strong> — every integration and every production step requires written authorisation.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><strong>Out of scope by design.</strong> Smart Police 2030 does not include, and will not include without separate explicit legal authorisation: unauthorised surveillance, facial recognition, criminal profiling, predictive policing, or access to confidential police databases. These exclusions are product requirements, not optional settings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">2. Users &amp; Roles</div>
+      <h2>Who uses the platform</h2>
+      <p>Roles are defined by administrative responsibility. Access is scoped by role and by organisational unit — a station user sees their station, a district user sees their district, an HQ user sees the state.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Role</th><th>Organisational scope</th><th>Primary needs</th><th>Key permissions</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Station Administrative Officer</td>
+            <td>One police station</td>
+            <td>Record keeping, duty rosters, incident reporting</td>
+            <td>Create and edit own-station records; submit reports upward</td>
+          </tr>
+          <tr>
+            <td>Station Head</td>
+            <td>One police station</td>
+            <td>Review and approve station records</td>
+            <td>Approve station submissions; view station dashboard</td>
+          </tr>
+          <tr>
+            <td>District Administrative Officer</td>
+            <td>One district</td>
+            <td>Consolidate station data, monitor pendency</td>
+            <td>Read all stations in district; approve district-level items</td>
+          </tr>
+          <tr>
+            <td>District Police Officer (review)</td>
+            <td>One district</td>
+            <td>District oversight and reporting</td>
+            <td>District dashboard; read-only on station records</td>
+          </tr>
+          <tr>
+            <td>HQ Officer</td>
+            <td>State</td>
+            <td>State-wide administrative visibility</td>
+            <td>State dashboard; policy circular publication</td>
+          </tr>
+          <tr>
+            <td>Departmental IT Administrator</td>
+            <td>State</td>
+            <td>User provisioning, role assignment</td>
+            <td>Manage users and roles; no access to record content</td>
+          </tr>
+          <tr>
+            <td>DADsync Support Engineer</td>
+            <td>Tenant, time-bound</td>
+            <td>Technical support</td>
+            <td>Break-glass access only, time-limited, fully audit-logged, department-approved</td>
+          </tr>
+          <tr>
+            <td>Citizen (portal only)</td>
+            <td>Self</td>
+            <td>Non-emergency service and grievance status</td>
+            <td>Submit and track own requests; no internal data access</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">3. Functional Requirements</div>
+      <h2>Module-level requirements and status</h2>
+      <p>Each module carries its development status. Status labels are defined on the <a href="index.html#">overview page</a>: A = working prototype, B = simulated, C = proposed, D = integration requiring authorisation, E = production requiring audit and approval.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Module</th><th>Core requirement</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FR-01</td><td>Digital Police Office</td><td>Inward/outward register, file movement trail, correspondence record, searchable by number and date</td><td><span class="badge badge-a">A</span></td></tr>
+          <tr><td>FR-02</td><td>Personnel &amp; Duty Management</td><td>Personnel record, posting history, duty roster, leave request and approval, shift allocation</td><td><span class="badge badge-a">A</span></td></tr>
+          <tr><td>FR-03</td><td>Vehicle Management</td><td>Fleet register, allocation, fuel log, maintenance log, document expiry alerts</td><td><span class="badge badge-a">A</span></td></tr>
+          <tr><td>FR-04</td><td>Administrative Incident Reporting</td><td>Structured administrative incident intake, categorisation, assignment, status trail, escalation</td><td><span class="badge badge-a">A</span></td></tr>
+          <tr><td>FR-05</td><td>AI &amp; Document OCR</td><td>Upload scanned administrative document, extract fields, present for human verification, store corrected record</td><td><span class="badge badge-b">B</span></td></tr>
+          <tr><td>FR-06</td><td>HQ Officer Dashboard</td><td>Role-scoped dashboard: staffing, fleet readiness, file pendency, incident status, module summaries</td><td><span class="badge badge-a">A</span></td></tr>
+          <tr><td>FR-07</td><td>Proposed EV Fleet Management</td><td>Charging schedule, energy consumption record, battery health notes, charge-stop planning</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-08</td><td>Citizen Service Portal</td><td>Non-emergency service catalogue, application status, document request, grievance submission</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-09</td><td>Police Training &amp; Skill Management</td><td>Training calendar, attendance, certification record, skill-gap mapping by role</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-10</td><td>Police Asset &amp; Infrastructure Management</td><td>Asset register, facility register, condition tracking, maintenance schedule</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-11</td><td>Citizen Grievance &amp; Service Management</td><td>Grievance intake, categorisation, assignment, SLA clock, closure report</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-12</td><td>AI Police Administration Assistant</td><td>Retrieval over approved administrative documents only; cite source document for every answer</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-13</td><td>Northeast Police HQ Analytics</td><td>Aggregated administrative analytics across districts; no individual-level profiling</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-14</td><td>Disaster Preparedness Administrative Coordination</td><td>Resource availability view, contact tree, deployment checklist, post-event administrative report</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-15</td><td>Digital Circular &amp; Policy Repository</td><td>Versioned circular store, effective dates, full-text search, acknowledgement tracking</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-16</td><td>Administrative Budget &amp; Procurement Tracking</td><td>Budget allocation, expenditure record, procurement status, vendor document checklist</td><td><span class="badge badge-c">C</span></td></tr>
+          <tr><td>FR-17</td><td>CCTNS integration</td><td>Any data exchange with CCTNS — requires formal written authorisation from the owning authority</td><td><span class="badge badge-d">D</span></td></tr>
+          <tr><td>FR-18</td><td>ICJS integration</td><td>Any data exchange with ICJS — requires formal written authorisation from the owning authority</td><td><span class="badge badge-d">D</span></td></tr>
+          <tr><td>FR-19</td><td>Production deployment</td><td>Live departmental use — requires independent VAPT, compliance review and written departmental approval</td><td><span class="badge badge-e">E</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>Status B clarification.</strong> FR-05 (AI &amp; Document OCR) is currently a <strong>simulated</strong> flow. The prototype shows the upload, extraction and verification screens, but no OCR engine processes the document and no extracted data is stored. It must not be demonstrated as working OCR. The same applies to prototype authentication and to any EV or government integration shown in the interface.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">4. Non-Functional Requirements</div>
+      <h2>Security, performance and operability</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Security</h3>
+        <ul class="clean">
+          <li><strong>NFR-S1</strong> Role-based access control enforced server-side on every request, not only in the interface.</li>
+          <li><strong>NFR-S2</strong> Multi-factor authentication mandatory for all departmental users.</li>
+          <li><strong>NFR-S3</strong> Encryption in transit (TLS 1.2+) and at rest for all stores and backups.</li>
+          <li><strong>NFR-S4</strong> Immutable, append-only audit log of every create, read, update, delete and export.</li>
+          <li><strong>NFR-S5</strong> Independent VAPT before any production use, with remediation of critical and high findings.</li>
+          <li><strong>NFR-S6</strong> No shared credentials; no production data in demonstration or test environments.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Data governance</h3>
+        <ul class="clean">
+          <li><strong>NFR-D1</strong> Data residency in a government-approved hosting environment within India.</li>
+          <li><strong>NFR-D2</strong> Defined retention period per record class, with scheduled deletion.</li>
+          <li><strong>NFR-D3</strong> Documented deletion procedure on departmental request, with certificate of deletion.</li>
+          <li><strong>NFR-D4</strong> DPDP Act alignment: purpose limitation, data minimisation, consent where applicable, breach notification process.</li>
+          <li><strong>NFR-D5</strong> No cross-state data sharing without written authorisation from both states.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Availability &amp; recovery</h3>
+        <ul class="clean">
+          <li><strong>NFR-A1</strong> Target availability 99.5% for pilot scope, reviewed after pilot.</li>
+          <li><strong>NFR-A2</strong> Automated daily backups with tested restore procedure.</li>
+          <li><strong>NFR-A3</strong> Recovery point objective and recovery time objective agreed with the department before go-live.</li>
+          <li><strong>NFR-A4</strong> Documented disaster recovery runbook, rehearsed at least annually.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Usability &amp; accessibility</h3>
+        <ul class="clean">
+          <li><strong>NFR-U1</strong> Responsive interface usable on desktop, tablet and phone.</li>
+          <li><strong>NFR-U2</strong> Bengali and English interface for Tripura; state-specific language sets defined per state proposal.</li>
+          <li><strong>NFR-U3</strong> Keyboard navigation and readable contrast for accessibility.</li>
+          <li><strong>NFR-U4</strong> Low-bandwidth tolerance: core screens usable on constrained connections.</li>
+          <li><strong>NFR-U5</strong> Role-appropriate onboarding and in-app help for non-technical staff.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">5. Acceptance Criteria</div>
+      <h2>What "done" means for the pilot</h2>
+      <p>These criteria apply to the supervised administrative pilot only. They are proposed for agreement with the department before the pilot begins.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Criterion</th><th>Verification method</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AC-01</td><td>All pilot users can authenticate with MFA and reach only their permitted scope</td><td>Role matrix test with departmental IT present</td></tr>
+          <tr><td>AC-02</td><td>Every create, edit and delete action appears in the audit log within one minute</td><td>Audit log spot-check across 20 actions</td></tr>
+          <tr><td>AC-03</td><td>Station records roll up correctly to district and HQ dashboards</td><td>Reconciliation of 10 sample records against source</td></tr>
+          <tr><td>AC-04</td><td>OCR extraction reaches agreed accuracy on a departmental sample set, with human verification enforced</td><td>Measured on a sample agreed with the department</td></tr>
+          <tr><td>AC-05</td><td>Backup restore completes within the agreed RTO</td><td>Restore rehearsal witnessed by departmental IT</td></tr>
+          <tr><td>AC-06</td><td>No critical or high findings remain open from independent VAPT</td><td>Auditor report reviewed by the department</td></tr>
+          <tr><td>AC-07</td><td>Pilot users report the system is usable for their daily administrative work</td><td>Structured feedback from pilot staff</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><strong>Note on AC-04.</strong> No OCR accuracy figure is claimed in this document. Accuracy must be measured on a sample the department provides, in the department's own document types and languages, before any number is stated.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">6. Assumptions &amp; Dependencies</div>
+      <h2>What the plan depends on</h2>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Assumptions</h3>
+        <ul class="clean">
+          <li>The department nominates a single point of contact for the pilot.</li>
+          <li>Pilot users receive basic orientation before go-live.</li>
+          <li>Connectivity at pilot locations is sufficient for a browser-based application.</li>
+          <li>Administrative data used in the pilot is provided or approved by the department.</li>
+          <li>Any hosting environment is either provided by the department or approved by it in writing.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dependencies</h3>
+        <ul class="clean">
+          <li><strong>Written pilot agreement</strong> before any departmental data is processed.</li>
+          <li><strong>Hosting approval</strong> before deployment of any environment holding departmental data.</li>
+          <li><strong>Integration authorisation</strong> before any CCTNS, ICJS or other government system connection.</li>
+          <li><strong>Independent VAPT</strong> before production use.</li>
+          <li><strong>Departmental sign-off</strong> before state-level expansion.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="tripura.html">Next: Tripura Implementation Proposal</a>
+      <a class="btn btn-outline" href="security.html">Security &amp; Compliance Detail</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>DADsync Smart Police 2030</h4>
+        <p>AI-Powered Police Administration &amp; Digital Governance Platform.<br>Transforming Police Administration Across Northeast India.</p>
+        <p class="small" style="color:#8FA3BE">A proposed product vertical of Dharmanagar AI DataSync Private Limited. DADsync is a proposed technology provider, not an appointed government vendor.</p>
+      </div>
+      <div>
+        <h4>Documents</h4>
+        <ul>
+          <li><a href="prd.html">Product Requirements</a></li>
+          <li><a href="tripura.html">Tripura Proposal</a></li>
+          <li><a href="northeast.html">Northeast Strategy</a></li>
+          <li><a href="security.html">Security &amp; Compliance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li>Dharmanagar AI DataSync Private Limited</li>
+          <li>Dharmanagar, North Tripura 799250</li>
+          <li><a href="https://www.dadsync.in">www.dadsync.in</a></li>
+          <li>Founder: Shivom Debnath</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dharmanagar AI DataSync Private Limited. Review draft — not for public distribution.</span>
+      <span>Concept stage · No government approval or deployment claimed</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
