@@ -1,0 +1,31 @@
+name: Publish Smart Police 2030 (new subdirectory only)
+
+# Publishes the DADsync Smart Police 2030 package to www.dadsync.in under
+# /smart-police-2030/. The main site is not touched: the script writes only
+# into that new folder, aborts if it already exists, and fails the run if any
+# path outside it changes. See the script header for the full safety contract.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Fetch and run publish script
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/publish.sh \
+            "https://static.teamily.ai/sites/42f3d3ed-5c55-45bb-95ad-690b24185d54/documents/dadsync-smart-police-2030-deploy/publish-smart-police-2030.sh"
+          echo "script bytes: $(stat -c%s /tmp/publish.sh)"
+          bash -n /tmp/publish.sh
+          bash /tmp/publish.sh
