@@ -4,9 +4,18 @@ name: Publish Smart Police 2030 (new subdirectory only)
 # /smart-police-2030/. The main site is not touched: the script writes only
 # into that new folder, aborts if it already exists, and fails the run if any
 # path outside it changes. See the script header for the full safety contract.
+#
+# The package is fetched from its stored /sites/ URL, which requires a
+# short-lived access token. The token is supplied as a workflow_dispatch
+# input at run time and is NEVER stored in this file or in the repository.
 
 on:
   workflow_dispatch:
+    inputs:
+      tk:
+        description: "Short-lived access token for the package URL (not stored)"
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -22,10 +31,14 @@ jobs:
           fetch-depth: 0
 
       - name: Fetch and run publish script
+        env:
+          TK: ${{ inputs.tk }}
         run: |
           set -euo pipefail
           curl -fsSL -o /tmp/publish.sh \
-            "https://static.teamily.ai/sites/42f3d3ed-5c55-45bb-95ad-690b24185d54/documents/dadsync-smart-police-2030-deploy/publish-smart-police-2030.sh"
+            "https://static.teamily.ai/sites/42f3d3ed-5c55-45bb-95ad-690b24185d54/documents/dadsync-smart-police-2030-deploy/publish-smart-police-2030.sh?tk=${TK}"
           echo "script bytes: $(stat -c%s /tmp/publish.sh)"
           bash -n /tmp/publish.sh
+          # Hand the token to the script through the environment, not argv.
+          export SP2030_TK="${TK}"
           bash /tmp/publish.sh
