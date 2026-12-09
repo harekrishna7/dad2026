@@ -120,6 +120,11 @@ body{padding-top:52px;}
 @media(max-width:600px){.ds-focus-grid{grid-template-columns:1fr;gap:16px;}}
 @media(max-width:640px){.ds-video{padding:10px;border-radius:18px;}.ds-video__frame{border-radius:12px;}.ds-video__play{width:64px;height:64px;}.ds-video__play svg{width:26px;height:26px;}.ds-video__badge{left:10px;bottom:10px;font-size:.62rem;padding:5px 10px;}}
 @media(prefers-reduced-motion:reduce){.ds-video__play{transition:none;}}
+/* ---- ADDED: Smart Police 2030 card link (additive only, scoped) ---- */
+.ds-focus--sp2030{border-color:color-mix(in srgb,var(--primary) 38%,var(--border));}
+.ds-focus__link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;font-size:.86rem;font-weight:700;color:var(--primary);transition:gap .2s ease;}
+.ds-focus__link:hover{gap:11px;}
+.ds-focus__link svg{width:14px;height:14px;}
 </style>
 </head>
 <body>
@@ -313,6 +318,16 @@ body{padding-top:52px;}
             <div class="ds-focus__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><path d="M6 6h.01M6 18h.01"/></svg></div>
             <h3>Cloud Infrastructure</h3>
             <p>Scalable virtualised environments for containers, microservices and serverless workloads, engineered for AI training and inference rather than retrofitted for it.</p>
+          </article>
+          <!-- ADDED: DADsync Smart Police 2030 — new additional product, nothing replaced -->
+          <article class="ds-focus ds-focus--sp2030" id="smart-police-2030">
+            <div class="ds-focus__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3>DADsync Smart Police 2030</h3>
+            <p>AI-Powered Police Administration &amp; Digital Governance Platform designed for Police Headquarters, District Police Offices and Police Stations.</p>
+            <p style="margin-top:10px;font-size:.82rem;opacity:.85;">Digital Police Office &middot; Personnel &amp; Duty Management &middot; AI Document OCR &middot; Police Fleet Management &middot; Headquarters Dashboard &middot; Citizen Service Portal &middot; Police Asset Management</p>
+            <a class="ds-focus__link" href="https://www.dadsync.in/smart-police-2030/index.html" target="_blank" rel="noopener noreferrer">Explore Smart Police 2030
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
           </article>
         </div>
       </div>
