@@ -1,21 +1,24 @@
 name: Deploy DADSync v15 (exact bytes)
 
-# Verifies the v15 files already committed to main are byte-exact, then deploys GitHub Pages.
+# Applies the approved v15 additive change to index.html + services.html, verifies the result is
+# byte-exact against the approved build (size + MD5), commits it, then deploys GitHub Pages.
 #
-# Why this workflow does NOT fetch from the CDN (unlike deploy-v13.yml):
-#   The static.teamily.ai CDN returns HTTP 403 to anonymous requests. A GitHub runner has no
-#   access token, so a curl-based fetch step fails the build. The exact v15 bytes are therefore
-#   committed to the repository by the deploy step itself, and this workflow verifies them
-#   in-place (size + MD5) before publishing. Nothing is downloaded at run time.
+# Why the change is applied here instead of being committed from the build machine:
+#   The static.teamily.ai CDN returns HTTP 403 to anonymous requests, so a runner cannot fetch the
+#   approved bytes. The patch script (patch_v15.py) is committed to the repo and reproduces the
+#   approved v15 files byte-for-byte from the current repo files - verified locally with cmp.
 #
-# A push made with the repository GITHUB_TOKEN does not trigger other workflows, so this
-# workflow deploys Pages itself in the same run rather than relying on main.yml.
+# The change is purely additive: it inserts the Smart Police 2030 card and its scoped CSS and
+# removes nothing. The script fails the build if any anchor is missing or ambiguous.
+#
+# A push made with the repository GITHUB_TOKEN does not trigger other workflows, so this workflow
+# deploys Pages itself in the same run rather than relying on main.yml.
 
 "on":
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -35,16 +38,10 @@ jobs:
         with:
           ref: main
 
-      - name: Verify exactness (fail build if any file differs)
+      - name: Apply the v15 additive patch and verify byte-exactness
         run: |
           set -e
-          test "$(stat -c%s index.html)" = "135995" || { echo "index.html size mismatch: $(stat -c%s index.html) != 135995"; exit 1; }
-          [ "$(md5sum index.html | cut -d' ' -f1)" = "4cdbb138ea7e0f0ca523964bf4a5f596" ] || { echo "index.html MD5 mismatch: $(md5sum index.html | cut -d' ' -f1)"; exit 1; }
-          test "$(stat -c%s services.html)" = "39640" || { echo "services.html size mismatch: $(stat -c%s services.html) != 39640"; exit 1; }
-          [ "$(md5sum services.html | cut -d' ' -f1)" = "dd5b421496135c7c49fd11ca1a1cf9fc" ] || { echo "services.html MD5 mismatch: $(md5sum services.html | cut -d' ' -f1)"; exit 1; }
-          test "$(stat -c%s smart-police-2030/index.html)" = "33549" || { echo "smart-police-2030/index.html size mismatch"; exit 1; }
-          [ "$(md5sum smart-police-2030/index.html | cut -d' ' -f1)" = "71565e6b1e516ad61654f3ec2c90bacc" ] || { echo "smart-police-2030/index.html MD5 mismatch"; exit 1; }
-          echo "All v15 files verified exact."
+          python3 patch_v15.py
 
       - name: Verify required content is present
         run: |
@@ -54,6 +51,20 @@ jobs:
           grep -q "https://www.dadsync.in/smart-police-2030/index.html" services.html || { echo "ERROR: Smart Police 2030 link missing from services.html"; exit 1; }
           grep -q "Explore Smart Police 2030" index.html || { echo "ERROR: Smart Police 2030 CTA missing from index.html"; exit 1; }
           echo "Content checks passed."
+
+      - name: Commit and push the exact v15 files
+        run: |
+          set -e
+          git config user.name "DADsync Deploy Bot"
+          git config user.email "deploy@dadsync.in"
+          git add index.html services.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit (already at v15)"
+          else
+            git commit -m "Deploy DADSync v15 (exact 135995B/4cdbb138ea7e0f0ca523964bf4a5f596 index, 39640B/dd5b421496135c7c49fd11ca1a1cf9fc services): add DADsync Smart Police 2030 card (additive only)"
+            git push origin main
+            echo "Pushed commit: $(git rev-parse HEAD)"
+          fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
