@@ -1,0 +1,65 @@
+name: Deploy DADSync v15 (exact bytes)
+
+# Verifies the v15 files already committed to main are byte-exact, then deploys GitHub Pages.
+#
+# Why this workflow does NOT fetch from the CDN (unlike deploy-v13.yml):
+#   The static.teamily.ai CDN returns HTTP 403 to anonymous requests. A GitHub runner has no
+#   access token, so a curl-based fetch step fails the build. The exact v15 bytes are therefore
+#   committed to the repository by the deploy step itself, and this workflow verifies them
+#   in-place (size + MD5) before publishing. Nothing is downloaded at run time.
+#
+# A push made with the repository GITHUB_TOKEN does not trigger other workflows, so this
+# workflow deploys Pages itself in the same run rather than relying on main.yml.
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Verify exactness (fail build if any file differs)
+        run: |
+          set -e
+          test "$(stat -c%s index.html)" = "135995" || { echo "index.html size mismatch: $(stat -c%s index.html) != 135995"; exit 1; }
+          [ "$(md5sum index.html | cut -d' ' -f1)" = "4cdbb138ea7e0f0ca523964bf4a5f596" ] || { echo "index.html MD5 mismatch: $(md5sum index.html | cut -d' ' -f1)"; exit 1; }
+          test "$(stat -c%s services.html)" = "39640" || { echo "services.html size mismatch: $(stat -c%s services.html) != 39640"; exit 1; }
+          [ "$(md5sum services.html | cut -d' ' -f1)" = "dd5b421496135c7c49fd11ca1a1cf9fc" ] || { echo "services.html MD5 mismatch: $(md5sum services.html | cut -d' ' -f1)"; exit 1; }
+          test "$(stat -c%s smart-police-2030/index.html)" = "33549" || { echo "smart-police-2030/index.html size mismatch"; exit 1; }
+          [ "$(md5sum smart-police-2030/index.html | cut -d' ' -f1)" = "71565e6b1e516ad61654f3ec2c90bacc" ] || { echo "smart-police-2030/index.html MD5 mismatch"; exit 1; }
+          echo "All v15 files verified exact."
+
+      - name: Verify required content is present
+        run: |
+          set -e
+          grep -q "AI-Powered Paperless Governance" services.html || { echo "ERROR: Paperless Governance content missing from services.html"; exit 1; }
+          grep -q "Explore Smart Police 2030" services.html || { echo "ERROR: Smart Police 2030 CTA missing from services.html"; exit 1; }
+          grep -q "https://www.dadsync.in/smart-police-2030/index.html" services.html || { echo "ERROR: Smart Police 2030 link missing from services.html"; exit 1; }
+          grep -q "Explore Smart Police 2030" index.html || { echo "ERROR: Smart Police 2030 CTA missing from index.html"; exit 1; }
+          echo "Content checks passed."
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
