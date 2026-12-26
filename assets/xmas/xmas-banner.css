@@ -1,1 +1,320 @@
-.dsx-banner{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-width:0;height:42px;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#ffffff 0%,#6e0fff 45%,#6e0fff 55%,#6fffff 100%);box-shadow:inset 0 0 0 1px rgba(148,163,184,.25),0 6px 18px rgba(15,23,42,.08);font-family:'Sora','Segoe UI',system-ui,sans-serif;}
+/* ============================================================
+   DADSync — Christmas 2026 & New Year 2027 festive banner
+   Purely additive: lives inside the existing .ai-topbar strip.
+   Does not alter the topbar height, the navbar or any layout.
+   ============================================================ */
+
+.dsx-banner{
+  position:absolute;
+  top:0; bottom:0;
+  left:200px; right:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+  background:
+    linear-gradient(90deg,
+      rgba(255,255,255,0) 0%,
+      rgba(37,99,235,.045) 38%,
+      rgba(56,189,248,.05) 62%,
+      rgba(245,197,66,.10) 100%);
+  contain:layout paint style;
+}
+.dsx-banner::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg,
+    rgba(245,197,66,0) 0%,
+    rgba(245,197,66,.55) 18%,
+    rgba(200,16,46,.45) 42%,
+    rgba(37,99,235,.45) 68%,
+    rgba(245,197,66,0) 100%);
+  opacity:.75;
+}
+
+/* ---------- snow ---------- */
+.dsx-snow{
+  position:absolute; left:0; right:0; top:-100%; height:200%;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,255,255,.75) 0 .9px, transparent 1.4px),
+    radial-gradient(circle, rgba(191,219,254,.85) 0 1.3px, transparent 1.8px);
+  background-size: 46px 38px, 31px 27px, 67px 53px;
+  background-position: 0 0, 14px 9px, 27px 21px;
+  background-repeat: repeat;
+  animation: dsx-snowfall 9s linear infinite;
+  opacity:.9;
+}
+.dsx-snow--b{
+  background-size: 29px 24px, 53px 41px, 41px 33px;
+  animation-duration: 14s;
+  animation-delay: -4s;
+  opacity:.55;
+}
+@keyframes dsx-snowfall{
+  from{ transform: translateY(0); }
+  to{ transform: translateY(50%); }
+}
+
+/* ---------- golden stars ---------- */
+.dsx-stars{
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(circle, rgba(245,197,66,.95) 0 1.4px, transparent 2px),
+    radial-gradient(circle, rgba(245,197,66,.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,236,170,.9) 0 1.2px, transparent 1.8px);
+  background-size: 97px 41px, 61px 29px, 131px 47px;
+  background-position: 12px 8px, 40px 19px, 70px 5px;
+  background-repeat: repeat;
+  animation: dsx-twinkle 2.8s ease-in-out infinite alternate;
+}
+@keyframes dsx-twinkle{
+  from{ opacity:.25; }
+  to{ opacity:.95; }
+}
+
+/* ---------- subtle christmas lights along the bottom ---------- */
+.dsx-lights{
+  position:absolute; left:0; right:0; bottom:2px; height:5px;
+  background-image:
+    radial-gradient(circle, #e11d48 0 1.5px, transparent 1.9px),
+    radial-gradient(circle, #f5c542 0 1.5px, transparent 1.9px),
+    radial-gradient(circle, #2563eb 0 1.5px, transparent 1.9px);
+  background-size: 26px 5px, 26px 5px, 26px 5px;
+  background-position: 0 0, 9px 0, 18px 0;
+  background-repeat: repeat-x;
+  animation: dsx-lights 2.2s ease-in-out infinite alternate;
+}
+@keyframes dsx-lights{
+  from{ opacity:.3; }
+  to{ opacity:1; }
+}
+
+/* ---------- running characters ---------- */
+.dsx-runner{
+  position:absolute;
+  bottom:3px;
+  left:0;
+  will-change: transform;
+  animation: dsx-run var(--dsx-dur, 14s) linear infinite;
+  animation-delay: var(--dsx-delay, 0s);
+}
+.dsx-runner img{
+  display:block;
+  height:38px;
+  width:auto;
+  transform-origin:50% 88%;
+  animation: dsx-bob var(--dsx-bob, .46s) ease-in-out infinite alternate;
+  filter: drop-shadow(0 2px 2px rgba(15,23,42,.18));
+}
+@keyframes dsx-run{
+  from{ transform: translateX(-96px); }
+  to{ transform: translateX(calc(100vw + 40px)); }
+}
+@keyframes dsx-bob{
+  from{ transform: translateY(0) rotate(-4deg) scaleY(1); }
+  to{ transform: translateY(-3px) rotate(3deg) scaleY(1.04); }
+}
+
+.dsx-santa{ --dsx-dur: 13s; --dsx-delay: -1s; --dsx-bob: .44s; }
+.dsx-elf1{ --dsx-dur: 13.8s; --dsx-delay: -3.4s; --dsx-bob: .38s; }
+.dsx-elf2{ --dsx-dur: 14.6s; --dsx-delay: -6.1s; --dsx-bob: .4s; }
+.dsx-reindeer{ --dsx-dur: 12.2s; --dsx-delay: -8.2s; --dsx-bob: .34s; }
+
+/* ---------- static festive props ---------- */
+.dsx-prop{
+  position:absolute;
+  bottom:3px;
+  animation: dsx-float 4.2s ease-in-out infinite alternate;
+}
+.dsx-prop img{
+  display:block;
+  height:34px;
+  width:auto;
+  filter: drop-shadow(0 2px 2px rgba(15,23,42,.16));
+}
+.dsx-tree{ left:6%; animation-delay:-1.2s; }
+.dsx-snowman{ left:15%; animation-delay:-2.6s; }
+.dsx-gifts{ left:24%; animation-delay:-.4s; }
+.dsx-gifts--b{ left:auto; right:2%; animation-delay:-3.1s; }
+.dsx-gifts--b img{ height:30px; }
+@keyframes dsx-float{
+  from{ transform: translateY(0); }
+  to{ transform: translateY(-2px); }
+}
+
+/* ---------- text stage ---------- */
+.dsx-stage{
+  position:absolute;
+  top:0; bottom:0;
+  right:14px;
+  width:min(54%, 600px);
+  z-index:6;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  text-align:right;
+  font-family:'Sora','Segoe UI',system-ui,sans-serif;
+}
+.dsx-stage::before{
+  content:"";
+  position:absolute;
+  top:0; bottom:0; right:-14px;
+  left:-70px;
+  background:linear-gradient(90deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.86) 34%,
+    rgba(255,255,255,.97) 62%,
+    #fff 100%);
+  z-index:-1;
+}
+.dsx-slide{
+  position:absolute;
+  right:0;
+  max-width:100%;
+  display:block;
+  opacity:0;
+  animation: dsx-slide 24s linear infinite;
+  animation-delay: var(--dsx-at, 0s);
+  will-change: opacity, transform;
+}
+.dsx-slide > span{ display:block; }
+@keyframes dsx-slide{
+  0%{ opacity:0; transform: translateY(5px); }
+  1.6%{ opacity:1; transform: translateY(0); }
+  22.4%{ opacity:1; transform: translateY(0); }
+  25%{ opacity:0; transform: translateY(-4px); }
+  100%{ opacity:0; transform: translateY(-4px); }
+}
+.dsx-slide--1{ --dsx-at: 0s; }
+.dsx-slide--2{ --dsx-at: 6s; }
+.dsx-slide--3{ --dsx-at: 12s; }
+.dsx-slide--4{ --dsx-at: 18s; }
+
+.dsx-xmas{
+  font-size:20px;
+  font-weight:800;
+  letter-spacing:-.01em;
+  line-height:1.1;
+  color:#1d4ed8;
+  white-space:nowrap;
+}
+.dsx-xmas b{
+  color:#b8860b;
+  font-weight:800;
+}
+.dsx-xmas i{
+  font-style:normal;
+  color:#c8102e;
+}
+
+.dsx-ny-title{
+  font-size:22px;
+  font-weight:800;
+  letter-spacing:.14em;
+  line-height:1.05;
+  background:linear-gradient(92deg,#b8860b 0%,#e0b23c 38%,#1d4ed8 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  white-space:nowrap;
+}
+.dsx-ny-sub{
+  margin-top:3px;
+  font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.02em;
+  color:#1e3a8a;
+  white-space:nowrap;
+}
+
+.dsx-ny-para{
+  font-family:'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;
+  font-size:9.5px;
+  font-weight:500;
+  line-height:1.28;
+  color:#334155;
+  max-width:74ch;
+  margin-left:auto;
+  display:block;
+}
+.dsx-ny-para b{ color:#1d4ed8; font-weight:700; }
+
+.dsx-ny-cta{
+  font-size:15px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:-.01em;
+  color:#1d4ed8;
+}
+.dsx-ny-cta span{ color:#b8860b; }
+
+/* screen-reader only copy of the full greeting */
+.dsx-sr{
+  position:absolute !important;
+  width:1px; height:1px;
+  margin:-1px; padding:0; border:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space:nowrap;
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1024px){
+  .dsx-banner{ left:150px; }
+  .dsx-stage{ width:min(58%, 520px); }
+  .dsx-xmas{ font-size:17px; }
+  .dsx-ny-title{ font-size:19px; }
+  .dsx-ny-cta{ font-size:13px; }
+  .dsx-ny-para{ font-size:10px; }
+  .dsx-runner img{ height:34px; }
+  .dsx-prop img{ height:30px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:768px){
+  .dsx-banner{ left:56px; }
+  .dsx-stage{ right:8px; width:calc(100% - 8px); }
+  .dsx-stage::before{ left:-40px; right:-8px; }
+  .dsx-xmas{ font-size:14px; }
+  .dsx-ny-title{ font-size:15px; letter-spacing:.1em; }
+  .dsx-ny-sub{ font-size:9px; white-space:normal; }
+  .dsx-ny-para{ font-size:8.5px; line-height:1.3; max-width:44ch; }
+  .dsx-ny-cta{ font-size:11px; }
+  .dsx-runner img{ height:26px; }
+  .dsx-prop img{ height:24px; }
+  .dsx-elf2, .dsx-tree, .dsx-gifts--b{ display:none; }
+  .dsx-snow{ background-size: 34px 28px, 23px 20px, 49px 39px; }
+  .dsx-lights{ background-size: 20px 4px, 20px 4px, 20px 4px; background-position: 0 0, 7px 0, 14px 0; }
+}
+
+@media (max-width:480px){
+  .dsx-banner{ left:48px; }
+  .dsx-xmas{ font-size:12.5px; }
+  .dsx-ny-title{ font-size:13px; }
+  .dsx-ny-para{ font-size:8px; }
+  .dsx-ny-cta{ font-size:10px; }
+  .dsx-runner img{ height:22px; }
+  .dsx-prop img{ height:20px; }
+  .dsx-snowman{ left:12%; }
+  .dsx-gifts{ left:22%; }
+}
+
+/* ---------- reduced motion: static, readable scene ---------- */
+@media (prefers-reduced-motion: reduce){
+  .dsx-snow, .dsx-stars, .dsx-lights,
+  .dsx-runner, .dsx-runner img, .dsx-prop, .dsx-slide{
+    animation: none !important;
+  }
+  .dsx-snow{ opacity:.5; }
+  .dsx-stars{ opacity:.6; }
+  .dsx-lights{ opacity:.7; }
+  .dsx-runner{ transform: translateX(0); }
+  .dsx-santa{ left:30%; }
+  .dsx-elf1{ left:38%; }
+  .dsx-elf2{ left:45%; }
+  .dsx-reindeer{ left:52%; }
+  .dsx-slide{ opacity:0; }
+  .dsx-slide--2{ opacity:1; }
+}
