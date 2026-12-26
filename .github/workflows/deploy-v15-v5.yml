@@ -1,0 +1,91 @@
+name: Deploy DADSync v15_v5 (Christmas 2026 / New Year 2027 banner)
+
+# Applies the approved v15_v5 additive change to index.html, verifies the result is byte-exact
+# against the approved build (size + MD5), commits it, then deploys GitHub Pages.
+#
+# Why the change is applied here instead of being committed from the build machine:
+#   The static.teamily.ai CDN returns HTTP 403 to anonymous requests, so a runner cannot fetch the
+#   approved bytes. The patch script (patch_v15_v5.py) is committed to the repo and reproduces the
+#   approved v15_v5 index.html byte-for-byte from the current repo index.html - verified locally
+#   with cmp.
+#
+# The change is purely additive: it inserts the festive banner markup into the .ai-topbar strip and
+# the xmas-banner.css <link>, and adds assets/xmas/*. Nothing is deleted or overwritten.
+#
+# A push made with the repository GITHUB_TOKEN does not trigger other workflows, so this workflow
+# deploys Pages itself in the same run rather than relying on main.yml.
+
+"on":
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Apply the v15_v5 additive patch and verify byte-exactness
+        run: |
+          set -e
+          python3 patch_v15_v5.py
+
+      - name: Verify the festive banner assets are present
+        run: |
+          set -e
+          for f in assets/xmas/xmas-banner.css assets/xmas/tree.webp assets/xmas/snowman.webp \
+                   assets/xmas/gifts.webp assets/xmas/santa.webp assets/xmas/elf1.webp \
+                   assets/xmas/elf2.webp assets/xmas/reindeer.webp; do
+            test -s "$f" || { echo "ERROR: missing asset $f"; exit 1; }
+          done
+          echo "All 8 xmas assets present."
+
+      - name: Verify required content is present
+        run: |
+          set -e
+          grep -q "dsx-banner" index.html || { echo "ERROR: festive banner markup missing"; exit 1; }
+          grep -q "Merry <i>Christmas</i> <b>2026</b>" index.html || { echo "ERROR: Christmas 2026 slide missing"; exit 1; }
+          grep -q "WELCOME 2027" index.html || { echo "ERROR: New Year 2027 slide missing"; exit 1; }
+          grep -q "assets/xmas/xmas-banner.css?v=3" index.html || { echo "ERROR: banner CSS link missing"; exit 1; }
+          grep -q "AI-Powered Paperless Governance" services.html || { echo "ERROR: Paperless Governance content missing from services.html"; exit 1; }
+          grep -q "Explore Smart Police 2030" services.html || { echo "ERROR: Smart Police 2030 CTA missing from services.html"; exit 1; }
+          grep -q "https://www.dadsync.in/smart-police-2030/index.html" services.html || { echo "ERROR: Smart Police 2030 link missing from services.html"; exit 1; }
+          grep -q "Explore Smart Police 2030" index.html || { echo "ERROR: Smart Police 2030 CTA missing from index.html"; exit 1; }
+          echo "Content checks passed."
+
+      - name: Commit and push the exact v15_v5 index.html
+        run: |
+          set -e
+          git config user.name "DADsync Deploy Bot"
+          git config user.email "deploy@dadsync.in"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes to commit (already at v15_v5)"
+          else
+            git commit -m "Deploy DADSync v15_v5 (exact 138369B/b47136076ca97b0f1a6794e857790241 index): Christmas 2026 & New Year 2027 animated banner (additive only)"
+            git push origin main
+            echo "Pushed commit: $(git rev-parse HEAD)"
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
